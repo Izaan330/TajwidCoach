@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Account & Data - Tajwid Coach</title>
-    <meta name="description" content="Request the permanent deletion of your Tajwid Coach account and all associated personal data and recordings.">
+    <title>Delete Account &amp; Data — Tajwid Coach | IJS Tech</title>
+    <meta name="description" content="Request the permanent deletion of your Tajwid Coach (com.tajwidcoach.tajwid_coach) account and all associated personal data and recordings.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,8 +22,8 @@
             --bg-surface: rgba(20, 31, 53, 0.65);
             --bg-elevated: rgba(26, 39, 68, 0.8);
             --text-primary: #F0F4FF;
-            --text-secondary: #8FA3C8;
-            --text-hint: #4A5A7A;
+            --text-secondary: #A6B8DA;
+            --text-muted: #93A7CC;
             --divider: rgba(30, 45, 74, 0.6);
             --glass-border: rgba(130, 177, 255, 0.15);
             --glow-color: rgba(0, 200, 83, 0.15);
@@ -156,6 +156,7 @@
 
         input[type="text"],
         input[type="email"],
+        input[type="tel"],
         textarea {
             width: 100%;
             background: rgba(8, 14, 26, 0.5);
@@ -170,6 +171,7 @@
 
         input[type="text"]:focus,
         input[type="email"]:focus,
+        input[type="tel"]:focus,
         textarea:focus {
             outline: none;
             border-color: var(--primary-green);
@@ -272,11 +274,16 @@
             text-decoration: underline;
         }
 
+        :where(a:any-link, button, input, textarea):focus-visible {
+            outline: 3px solid var(--primary-green-light);
+            outline-offset: 2px;
+        }
+
         footer {
             margin-top: 32px;
             text-align: center;
             font-size: 0.85rem;
-            color: var(--text-hint);
+            color: var(--text-muted);
         }
     </style>
 </head>
@@ -288,10 +295,10 @@
         
         <header>
             <div class="logo-container">
-                <div class="logo-icon">T</div>
+                <div class="logo-icon" aria-hidden="true">T</div>
                 <h1>Tajwid Coach</h1>
             </div>
-            <p class="subtitle">Online Account Deletion Portal</p>
+            <p class="subtitle">Online Account Deletion Portal · Developer: IJS Tech (Izaan Jakir Shaikh)</p>
         </header>
 
         <!-- SUCCESS CONTAINER -->
@@ -323,17 +330,17 @@
             <form id="deletion-form">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" required placeholder="e.g. John Doe">
+                    <input type="text" id="name" autocomplete="name" required placeholder="e.g. John Doe">
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" required placeholder="e.g. john@example.com">
+                    <input type="email" id="email" inputmode="email" autocomplete="email" required placeholder="e.g. john@example.com">
                 </div>
 
                 <div class="form-group">
                     <label for="phone">Phone Number (Optional)</label>
-                    <input type="text" id="phone" placeholder="e.g. +1 (555) 019-2834">
+                    <input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. +1 (555) 019-2834">
                 </div>
 
                 <div class="form-group">
@@ -350,12 +357,12 @@
             </form>
             
             <div style="text-align: center; margin-top: 20px;">
-                <a href="privacy_policy.html" style="color: var(--text-hint); text-decoration: none; font-size: 0.85rem;">Cancel and Go Back</a>
+                <a href="privacy_policy.html" style="color: var(--text-muted); text-decoration: underline; font-size: 0.9rem;">Cancel and Go Back</a>
             </div>
         </div>
 
         <footer>
-            <p>&copy; 2026 Tajwid Coach. All rights reserved.</p>
+            <p>&copy; 2026 IJS Tech (Izaan Jakir Shaikh) · Tajwid Coach (com.tajwidcoach.tajwid_coach). All rights reserved.</p>
         </footer>
 
     </div>
@@ -379,8 +386,8 @@
             // Construct mailto link
             const subject = encodeURIComponent('Account Deletion Request - Tajwid Coach');
             const body = encodeURIComponent(
-                `Dear Tajwid Coach Support,\n\n` +
-                `I am writing to request the permanent deletion of my Tajwid Coach account and all associated personal data and recordings.\n\n` +
+                `Dear Tajwid Coach Support (IJS Tech / Izaan Jakir Shaikh),\n\n` +
+                `I am writing to request the permanent deletion of my Tajwid Coach (com.tajwidcoach.tajwid_coach) account and all associated personal data and recordings.\n\n` +
                 `Account Details:\n` +
                 `- Name: ${name}\n` +
                 `- Email: ${email}\n` +
