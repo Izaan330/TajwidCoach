@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service — Tajwid Coach | IJS Tech</title>
+    <meta name="description" content="Terms of Service and Terms of Use for Tajwid Coach (com.tajwidcoach.tajwid_coach) by IJS Tech (Izaan Jakir Shaikh).">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Theme Colors from Flutter App */
+            --primary-green: #00C853;
+            --primary-green-dark: #00963E;
+            --primary-green-light: #69F0AE;
+            --accent-amber: #FFB300;
+            --bg-dark: #080E1A;
+            --bg-mid: #0D1628;
+            --bg-surface: rgba(20, 31, 53, 0.72);
+            --bg-elevated: rgba(26, 39, 68, 0.88);
+            --text-primary: #F0F4FF;
+            --text-secondary: #A6B8DA;
+            --text-muted: #93A7CC;
+            --divider: rgba(30, 45, 74, 0.75);
+            --glass-border: rgba(130, 177, 255, 0.18);
+            --glow-color: rgba(0, 200, 83, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Skip link accessibility utility */
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 1000;
+            background: var(--primary-green);
+            color: #000;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--primary-green-light);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        main section:focus-visible {
+            outline: 2px solid var(--primary-green-light);
+            outline-offset: 6px;
+            border-radius: 8px;
+        }
+
+        main section:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        /* Ambient Glowing Background Orbs */
+        .glow-orb-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow-color) 0%, rgba(8, 14, 26, 0) 70%);
+            z-index: -1;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .glow-orb-2 {
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 179, 0, 0.08) 0%, rgba(8, 14, 26, 0) 70%);
+            z-index: -1;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* Container & Grid Setup */
+        .page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styling */
+        header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: #000;
+            box-shadow: 0 4px 20px rgba(0, 200, 83, 0.4);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .developer-tagline {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Content Layout */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            align-items: start;
+            flex-grow: 1;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 40px;
+            background: var(--bg-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .sidebar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .toc-nav {
+            scroll-target-group: auto;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-link {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s ease, padding-left 0.2s ease, border-color 0.2s ease;
+            padding: 6px 0 6px 10px;
+            border-left: 2px solid transparent;
+            min-block-size: 32px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green-light);
+            padding-left: 14px;
+        }
+
+        .toc-nav .nav-link:is(:target-current, .active) {
+            color: var(--primary-green-light);
+            font-weight: 600;
+            border-left-color: var(--primary-green);
+            padding-left: 14px;
+        }
+
+        .sidebar-links {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--divider);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.88rem;
+        }
+
+        /* Main Legal Content (Glassmorphic Card) */
+        main.policy-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 48px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .last-updated {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            display: inline-block;
+            background: var(--bg-elevated);
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .identity-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-top: 18px;
+        }
+
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px 24px;
+        }
+
+        .identity-label {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .identity-value {
+            font-size: 0.96rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 32px;
+            scroll-margin-top: 40px;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .section-divider {
+            border: 0;
+            height: 1px;
+            background: var(--divider);
+            margin: 32px 0;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-green-light);
+            margin-bottom: 14px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.92em;
+            color: var(--text-primary);
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 16px;
+            padding-left: 4px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+        }
+
+        main ul li::before {
+            content: "•";
+            position: absolute;
+            left: 6px;
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        .nav-list li {
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .inline-link {
+            color: var(--primary-green-light);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .inline-link:hover {
+            color: var(--primary-green);
+        }
+
+        .notice-callout {
+            background: rgba(255, 179, 0, 0.08);
+            border: 1px solid rgba(255, 179, 0, 0.35);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .contact-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-meta {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .contact-email {
+            color: var(--primary-green-light);
+            text-decoration: underline;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.2s ease;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .contact-email:hover {
+            color: var(--primary-green);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--divider);
+            padding-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 24px;
+        }
+
+        @media (pointer: coarse) {
+            .nav-link {
+                min-block-size: 40px;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-link,
+            .contact-email {
+                transition: none;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .sidebar {
+                position: static;
+                padding: 16px;
+            }
+
+            .nav-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px 16px;
+            }
+
+            .nav-link {
+                border-left: none;
+                border-bottom: 2px solid transparent;
+                padding-left: 0;
+                padding-bottom: 4px;
+            }
+
+            .nav-link:hover,
+            .toc-nav .nav-link:is(:target-current, .active) {
+                border-left-color: transparent;
+                padding-left: 0;
+            }
+
+            .toc-nav .nav-link:is(:target-current, .active) {
+                border-bottom-color: var(--primary-green);
+            }
+
+            .sidebar-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px 20px;
+            }
+
+            main.policy-card {
+                padding: 32px 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="glow-orb-1" aria-hidden="true"></div>
+    <div class="glow-orb-2" aria-hidden="true"></div>
+
+    <div class="page-container">
+
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon" aria-hidden="true">T</div>
+                <h1>Tajwid Coach</h1>
+            </div>
+            <p class="subtitle">Terms of Service · AI-Powered Quranic Recitation Companion</p>
+            <p class="developer-tagline">Developer: <strong>IJS Tech</strong> (<strong>Izaan Jakir Shaikh</strong>) · Package ID: <code>com.tajwidcoach.tajwid_coach</code></p>
+        </header>
+
+        <div class="layout-grid">
+
+            <aside class="sidebar">
+                <div class="sidebar-title" id="toc-heading">Table of Contents</div>
+                <nav class="toc-nav" aria-labelledby="toc-heading">
+                    <ul class="nav-list">
+                        <li><a href="#acceptance" class="nav-link active" aria-current="location">1. Acceptance of Terms</a></li>
+                        <li><a href="#license" class="nav-link">2. License to Use</a></li>
+                        <li><a href="#accounts" class="nav-link">3. Accounts &amp; Termination</a></li>
+                        <li><a href="#subscriptions" class="nav-link">4. Subscriptions &amp; Billing</a></li>
+                        <li><a href="#ai-disclaimer" class="nav-link">5. AI &amp; Sheikh Disclaimer</a></li>
+                        <li><a href="#user-content" class="nav-link">6. User Audio &amp; Content</a></li>
+                        <li><a href="#prohibited" class="nav-link">7. Prohibited Conduct</a></li>
+                        <li><a href="#ip" class="nav-link">8. IP &amp; Attributions</a></li>
+                        <li><a href="#dmca" class="nav-link">9. Notice &amp; Takedown</a></li>
+                        <li><a href="#third-party" class="nav-link">10. Third-Party Services</a></li>
+                        <li><a href="#liability" class="nav-link">11. Disclaimers &amp; Liability</a></li>
+                        <li><a href="#governing-law" class="nav-link">12. Governing Law</a></li>
+                        <li><a href="#changes" class="nav-link">13. Changes to Terms</a></li>
+                        <li><a href="#contact" class="nav-link">14. Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-links">
+                    <a href="privacy_policy.html" class="inline-link">Privacy Policy</a>
+                    <a href="delete-account.html" class="inline-link">Account Deletion</a>
+                </div>
+            </aside>
+
+            <main class="policy-card" id="main-content" tabindex="-1">
+                <div class="meta-bar">
+                    <span class="last-updated">Last Updated: December 23, 2026</span>
+                </div>
+
+                <section id="acceptance" tabindex="-1">
+                    <h2>1. Acceptance of Terms</h2>
+                    <p>Welcome to <strong>Tajwid Coach</strong> (also packaged as <strong>TajwidCoach</strong>, Android package ID <code>com.tajwidcoach.tajwid_coach</code>). These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the mobile application, backend APIs, and associated web pages published under Google Play developer name <strong>IJS Tech</strong> and operated by legal entity / owner <strong>Izaan Jakir Shaikh</strong>.</p>
+                    <p>By downloading, accessing, or using Tajwid Coach, you agree to be bound by these Terms, our <a href="privacy_policy.html" class="inline-link">Privacy Policy</a>, and all applicable laws and regulations. If you do not agree to these Terms, please do not use the app.</p>
+                    <div class="identity-card">
+                        <div class="identity-grid">
+                            <div>
+                                <span class="identity-label">App Name (Google Play)</span>
+                                <span class="identity-value">Tajwid Coach</span>
+                            </div>
+                            <div>
+                                <span class="identity-label">Developer Name</span>
+                                <span class="identity-value">IJS Tech</span>
+                            </div>
+                            <div>
+                                <span class="identity-label">Legal Name / Account Owner</span>
+                                <span class="identity-value">Izaan Jakir Shaikh</span>
+                            </div>
+                            <div>
+                                <span class="identity-label">Android Package ID</span>
+                                <span class="identity-value"><code>com.tajwidcoach.tajwid_coach</code></span>
+                            </div>
+                            <div>
+                                <span class="identity-label">Legal &amp; Support Email</span>
+                                <span class="identity-value"><a href="mailto:d.insuree@gmail.com" class="inline-link">d.insuree@gmail.com</a></span>
+                            </div>
+                            <div>
+                                <span class="identity-label">Registered Address</span>
+                                <span class="identity-value">Mat Galli, in front of Namdev Mangal Karyalay, Rahuri, Ahmadnagar - 413705, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="license" tabindex="-1">
+                    <h2>2. License to Use</h2>
+                    <p>Subject to your compliance with these Terms, <strong>IJS Tech</strong> grants you a personal, limited, non-exclusive, non-transferable, and revocable license to install and use <strong>Tajwid Coach</strong> on your compatible personal device solely for your personal, non-commercial Quranic education.</p>
+                    <p>Access to Quran reading (all 114 Surahs), open-licensed translations, and public Qari recitations remains freely available to all users.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="accounts" tabindex="-1">
+                    <h2>3. Accounts, Eligibility &amp; Termination</h2>
+                    <p>Certain features—including cloud progress sync, practice streaks, Sheikh verification workflows, family sharing, and subscriptions—require an account. When creating an account, you agree to provide accurate information and to keep your sign-in credentials secure.</p>
+                    <p>If you are under the age required to enter a binding agreement in your jurisdiction, you must use the app and make any purchases with the permission and supervision of a parent or legal guardian.</p>
+                    <p>You may permanently delete your account and associated data at any time through the in-app <strong>Settings</strong> menu or via our <a href="delete-account.html" class="inline-link">Account Deletion</a> page. We reserve the right to suspend or terminate accounts that violate these Terms, abuse the service, or pose a security risk.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="subscriptions" tabindex="-1">
+                    <h2>4. Subscriptions, Purchases &amp; Billing</h2>
+                    <p><strong>Tajwid Coach</strong> offers optional paid plans (such as Premium Monthly, Premium Yearly, Lifetime access, Family plans for up to 3 members, and Sheikh Pro plans) that unlock additional coaching tools, ad-free usage, Hifz utilities, family leaderboards, or teacher tools. Exact pricing and currency are displayed at checkout in Google Play (or the Apple App Store, where available) prior to purchase.</p>
+                    <ul role="list">
+                        <li><strong>Payment Processing:</strong> In-app purchases and subscriptions are billed directly through your Google Play or App Store account and verified securely using RevenueCat. We do not collect or store your payment card details.</li>
+                        <li><strong>Auto-Renewal &amp; Cancellation:</strong> Recurring subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period. You can manage or cancel your subscription at any time in your app store account settings. Deleting your app account does not automatically cancel an active store subscription.</li>
+                        <li><strong>Lifetime Plans:</strong> One-time &ldquo;Lifetime&rdquo; purchases grant access to included Premium features for the lifetime of the app service without recurring charges.</li>
+                        <li><strong>Refunds:</strong> Refunds are governed by the refund policies of Google Play or the Apple App Store, as applicable.</li>
+                        <li><strong>Restore Purchases:</strong> You can restore eligible prior purchases using the <strong>Restore Purchases</strong> option inside the app when signed in to the same store account.</li>
+                        <li><strong>Family Plans:</strong> Family plan sharing is limited to up to 3 family members linked to an active Family subscription owner.</li>
+                    </ul>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="ai-disclaimer" tabindex="-1">
+                    <h2>5. AI Tajwid Feedback &amp; Sheikh Verification Disclaimer</h2>
+                    <div class="notice-callout">
+                        <strong>Educational Aid Only:</strong> AI-generated Tajwid scores, phonetic feedback, and practice drills are provided solely as automated learning aids. They may occasionally contain inaccuracies and are <strong>not</strong> a substitute for instruction from a qualified Quran teacher (Qari/Sheikh) or a formal religious ruling (fatwa).
+                    </div>
+                    <p>Optional Sheikh verification reviews and digital Ijazah certificates are facilitated through participating teachers using the platform. <strong>IJS Tech</strong> does not independently issue religious certifications or guarantee the outcome of any teacher review or certification process.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="user-content" tabindex="-1">
+                    <h2>6. User Audio Recordings &amp; Content</h2>
+                    <p>You retain ownership of any recitation audio recordings, profile details, and feedback you submit through <strong>Tajwid Coach</strong>. By recording audio or submitting content for analysis or teacher review, you grant <strong>IJS Tech</strong> a limited, non-exclusive license to store, transmit, and process that content solely to operate, maintain, and improve the features you request (including AI Tajwid analysis and optional Sheikh review), as described in our <a href="privacy_policy.html" class="inline-link">Privacy Policy</a>.</p>
+                    <p>You are responsible for ensuring that any content you upload or transmit complies with applicable laws and does not infringe the rights of others.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="prohibited" tabindex="-1">
+                    <h2>7. Prohibited Conduct</h2>
+                    <p>When using <strong>Tajwid Coach</strong>, you agree not to:</p>
+                    <ul role="list">
+                        <li>Decompile, disassemble, reverse engineer, or attempt to extract the source code or proprietary AI models of Tajwid Coach.</li>
+                        <li>Bypass, tamper with, or circumvent subscription gates, authentication controls, security features, or API rate limits.</li>
+                        <li>Use automated scripts, bots, or scraping tools to access or overload our services or backend infrastructure.</li>
+                        <li>Misuse Sheikh verification features, impersonate another person or scholar, or submit unlawful, abusive, or infringing content.</li>
+                        <li>Resell, sublicense, or redistribute the app or paid features without prior written permission from <strong>IJS Tech</strong>.</li>
+                    </ul>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="ip" tabindex="-1">
+                    <h2>8. Intellectual Property &amp; Third-Party Attributions</h2>
+                    <p>Except for open-licensed Quranic datasets, public domain translations, third-party fonts, and open-source software/models acknowledged below, the <strong>Tajwid Coach</strong> app name, interface design, custom code, graphics, and branding are the property of <strong>IJS Tech</strong> (<strong>Izaan Jakir Shaikh</strong>) and are protected by applicable intellectual property laws.</p>
+                    <p>We gratefully acknowledge the third-party resources used in Tajwid Coach, each remaining subject to its own license:</p>
+                    <ul role="list">
+                        <li><strong>Quran Text &amp; Translations:</strong> Tanzil.net (vetted Arabic text, CC BY 3.0, unmodified) and Marmaduke Pickthall (1930) English translation (Public Domain).</li>
+                        <li><strong>Recitation Audio &amp; Markup:</strong> Islamic.Network (AlQuran.cloud), Quran.com Tajweed conventions, and EveryAyah.com.</li>
+                        <li><strong>Fonts:</strong> DigitalKhatt IndoPak and Amiri Quran (SIL Open Font License 1.1), and KFGQPC UthmanicHafs &amp; QCF fonts (King Fahd Glorious Quran Printing Complex).</li>
+                        <li><strong>Open-Source Models &amp; Libraries:</strong> Tarteel AI (<code>whisper-base-ar-quran</code>, Apache 2.0), Jonatas Grosman (<code>wav2vec2-large-xlsr-53-arabic</code>, Apache 2.0), and <code>qcf_quran</code> (MIT License).</li>
+                        <li><strong>Video Lessons:</strong> Third-party educational videos embedded via the official YouTube player remain the property of their respective creators.</li>
+                    </ul>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="dmca" tabindex="-1">
+                    <h2>9. Notice and Takedown Policy (DMCA)</h2>
+                    <p><strong>Tajwid Coach</strong> respects the intellectual property rights of others. Quran reading, translations, and recitations remain freely accessible and are sourced from public or openly licensed repositories (such as Tanzil.net, Islamic.Network, and EveryAyah.com).</p>
+                    <p>If you believe that any content in the app infringes upon your copyright, please submit a written notice to our designated agent at <a href="mailto:d.insuree@gmail.com" class="inline-link">d.insuree@gmail.com</a> containing the following information:</p>
+                    <ul role="list">
+                        <li>Identification of the copyrighted work claimed to have been infringed.</li>
+                        <li>Identification of the material that is claimed to be infringing, with sufficient detail to locate it.</li>
+                        <li>Your contact information (address, phone number, and email address).</li>
+                        <li>A statement that you have a good faith belief that use of the material is not authorized by the copyright owner, its agent, or the law.</li>
+                        <li>A statement that the information in the notification is accurate, and under penalty of perjury, that you are authorized to act on behalf of the copyright owner.</li>
+                    </ul>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="third-party" tabindex="-1">
+                    <h2>10. Third-Party Services &amp; Advertisements</h2>
+                    <p><strong>Tajwid Coach</strong> relies on third-party infrastructure and SDKs—including Google Firebase, Google Cloud Run, RevenueCat, Google AdMob (configured with child-safe settings for the free tier), and the YouTube player—to deliver core functionality. Your use of third-party services or external links is also subject to their respective terms and privacy policies. See our <a href="privacy_policy.html" class="inline-link">Privacy Policy</a> for details on data handling.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="liability" tabindex="-1">
+                    <h2>11. Disclaimers &amp; Limitation of Liability</h2>
+                    <p><strong>Tajwid Coach</strong> is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted, error-free availability.</p>
+                    <p>To the maximum extent permitted by applicable law, <strong>IJS Tech</strong> and <strong>Izaan Jakir Shaikh</strong> shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profits, or goodwill arising out of or related to your use of or inability to use the app. Where liability cannot be excluded, our total aggregate liability will not exceed the amount you paid to us (if any) for the app during the twelve (12) months preceding the claim.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="governing-law" tabindex="-1">
+                    <h2>12. Governing Law &amp; Dispute Resolution</h2>
+                    <p>These Terms are governed by and construed in accordance with the laws of <strong>India</strong>, without regard to conflict-of-law principles. Subject to any mandatory consumer protection laws applicable in your country of residence, disputes arising under these Terms shall be subject to the exclusive jurisdiction of the competent courts in Ahmadnagar, Maharashtra, India.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="changes" tabindex="-1">
+                    <h2>13. Changes to These Terms</h2>
+                    <p>We may update these Terms from time to time to reflect app updates, new features, or legal requirements. When we make changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this page. Your continued use of <strong>Tajwid Coach</strong> after revised Terms take effect constitutes your acceptance of the updated Terms.</p>
+                </section>
+
+                <hr class="section-divider">
+
+                <section id="contact" tabindex="-1">
+                    <h2>14. Contact &amp; Legal Inquiries</h2>
+                    <p>For questions about these Terms, copyright notices, or legal inquiries regarding <strong>Tajwid Coach</strong>, please contact us:</p>
+                    <div class="contact-box">
+                        <h3>Legal &amp; Developer Contact</h3>
+                        <p class="contact-meta"><strong>IJS Tech</strong> (Legal Entity: <strong>Izaan Jakir Shaikh</strong>) · App: <strong>Tajwid Coach</strong> (<code>com.tajwidcoach.tajwid_coach</code>)</p>
+                        <p class="contact-meta">Mat Galli, in front of Namdev Mangal Karyalay, Rahuri, Ahmadnagar - 413705, India</p>
+                        <a href="mailto:d.insuree@gmail.com" class="contact-email">d.insuree@gmail.com</a>
+                    </div>
+                </section>
+            </main>
+
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="privacy_policy.html" class="inline-link">Privacy Policy</a>
+                <a href="delete-account.html" class="inline-link">Account Deletion</a>
+                <a href="mailto:d.insuree@gmail.com" class="inline-link">d.insuree@gmail.com</a>
+            </div>
+            <p>&copy; 2026 IJS Tech (Izaan Jakir Shaikh) · Tajwid Coach (<code>com.tajwidcoach.tajwid_coach</code>). All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- Scrollspy Navigation (Native CSS scroll-target-group with IntersectionObserver fallback) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('.toc-nav .nav-link');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const supportsScrollTargetGroup =
+                typeof CSS !== 'undefined' &&
+                typeof CSS.supports === 'function' &&
+                CSS.supports('scroll-target-group: auto');
+
+            function setActiveLink(id) {
+                navLinks.forEach(link => {
+                    const isMatch = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('active', isMatch);
+                    if (isMatch) {
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            // Smooth scrolling and focus placement for keyboard and screen reader users
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (!targetSection) return;
+
+                    e.preventDefault();
+                    targetSection.scrollIntoView({
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                        block: 'start'
+                    });
+                    targetSection.focus({ preventScroll: true });
+                    history.replaceState(null, '', targetId);
+                    setActiveLink(targetId.slice(1));
+                });
+            });
+
+            if (supportsScrollTargetGroup) {
+                const syncAriaCurrent = () => {
+                    const currentLink = document.querySelector('.toc-nav .nav-link:target-current');
+                    if (currentLink) {
+                        navLinks.forEach(link => {
+                            const isMatch = link === currentLink;
+                            link.classList.toggle('active', isMatch);
+                            if (isMatch) {
+                                link.setAttribute('aria-current', 'location');
+                            } else {
+                                link.removeAttribute('aria-current');
+                            }
+                        });
+                    }
+                };
+                syncAriaCurrent();
+                document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+            } else if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            setActiveLink(entry.target.getAttribute('id'));
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+
+                sections.forEach(section => observer.observe(section));
+            }
+        });
+    </script>
+</body>
+</html>
